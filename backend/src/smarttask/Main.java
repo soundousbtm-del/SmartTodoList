@@ -8,12 +8,12 @@ import java.util.concurrent.Executors;
 
 public class Main {
     public static void main(String[] args) throws IOException {
-        int port = args.length > 0 ? Integer.parseInt(args[0]) : 8080;
+        int port = args.length > 0 ? Integer.parseInt(args[0]) : 8081;
         Path frontendDirectory = Path.of("frontend").toAbsolutePath().normalize();
         Path dataFile = Path.of("backend/data/tasks.dat").toAbsolutePath().normalize();
 
         TaskStorage storage = new TaskStorage(dataFile);
-        TaskCreator taskCreator = new TaskCreator();
+        TaskCreator taskCreator = new DefaultTaskCreator();
         TaskService taskService = new TaskService(storage, taskCreator);
 
         // OBSERVER: the model notifies both the console observer and the browser event hub.
